@@ -1,0 +1,108 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header{
+    background-image: linear-gradient(130deg, rgb(112, 222, 232), rgb(213, 228, 232));
+    color: white;
+    justify-content: center;
+    text-align: center;
+    justify-self: center;
+    padding-top: 5px;
+    padding-bottom: 17px;
+    height: 10vh;
+    width: 100vw;
+}
+
+.bungkus{
+    display: flex;
+}
+
+
+.kanan{
+    /* background-color: aqua; */
+    height: 86vh;
+    width: 50vw;
+}
+
+img{
+    margin-left: 30px;
+    margin-top: 30px;
+}
+
+.kiri{
+    overflow-y: auto;
+    padding-left: 80px;
+    /* background-color: chartreuse; */
+    width: 50vw;
+    height: 86vh;
+}
+
+video{
+    /* height: 40vh; */
+    width: 70%;
+    margin-left: 80px;
+}
+
+.kanan h3 {
+    padding-left: 80px;
+    padding-top: 30px;
+}
+
+button#snap{
+    margin-left: 80px;
+    color: white;
+    background-image: linear-gradient(130deg, rgb(112, 222, 232), rgb(213, 228, 232));
+    border-radius: 10px;
+    width: 8vw;
+    height: 5vh;
+    border: 0;
+    margin-top: 10px;
+}
+
+@media(max-width: 667px){
+    .header{
+        width: 100%;
+        height: 5vh;
+    }
+
+    .header h2{
+        margin-top: -1px;
+    }
+
+    .bungkus{
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .bungkus h3{
+        font-size: 14px;
+    }
+
+    .kanan{
+        width: 100%;
+        height: 50vh;
+    }
+
+    .kiri{
+        width: 100%;
+    }
+
+    video{
+        width: 220px;
+        height: 160px;
+        margin-left: 75px;
+    }
+
+    img{
+        width: 220px;
+        height: 160px;
+        margin-left: -2px;
+    }
+
+    button#snap{
+        width: 20vw;
+    }
+}

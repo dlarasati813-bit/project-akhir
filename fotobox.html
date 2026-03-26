@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="stylefotobox.css">
+</head>
+<body>
+    <div class="header">
+            <h2>Fotobox by Rayyan</h2>
+        </div>
+    <div class="bungkus">
+        <div class="kanan">
+            <h3>Smile for the camera | Chessssss</h3>
+            <video src="" id="video" autoplay></video>
+            <div class="kosong"></div>
+            <button id="snap">Take Foto</button>
+        </div>
+        <div class="kiri">
+            <canvas id="canvas" style="display: none;"></canvas>
+            <div class="foto" id="photos">
+
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const snapButton = document.getElementById('snap');
+        const canvas = document.getElementById('canvas')
+        const photosDiv = document.getElementById('photos')
+        const context = canvas.getContext('2d')
+
+        navigator.mediaDevices.getUserMedia({video : true})
+        .then(stream => {
+            video.srcObject = stream;
+        }) 
+        .catch(err =>{
+            console.log("Tidak bisa akses kamera",err) 
+        })
+
+        snapButton.addEventListener('click',()=>{
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imgData = canvas.toDataURL('image/png');
+            const img = document.createElement('img');
+            img.src = imgData;
+            photosDiv.appendChild(img);
+        });
+        canvas.width = 220;
+        canvas.height = 180;
+    </script>
+
+</body>
+</html>

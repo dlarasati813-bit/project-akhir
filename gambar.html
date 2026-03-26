@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 0;
+            margin: 0;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+        canvas{
+            /* border: 2px solid red; */
+            margin-top: 10px;
+            background-color: rgb(255, 255, 255);
+        }
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: rgb(0, 0, 0);
+            height: 90vh;
+            width: 100%;
+        }
+        .header{
+            height: 10vh;
+            width: 100%;
+            background-color: rgb(82, 82, 82);
+            color: aliceblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        span{
+            color: white;
+        }
+        button#decrease{
+            background-color: rgb(246, 255, 0);
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 3px;
+            color: black;
+            font-size: 18px;
+        }
+        button#increase{
+            background-color: rgb(246, 255, 0);
+            width: 30px;
+            height: 30px;
+            border: 0;
+            border-radius: 3px;
+            color: black;
+            font-size: 18px;
+        }
+        button#clear{
+            background-color: rgb(246, 255, 0);
+            width: 60px;
+            height: 30px;
+            border: 0;
+            border-radius: 3px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+        .toolbox{
+            /* border: 2px solid red; */
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Tempat gambar</h1>
+    </div>
+    <div class="container">
+        <canvas id="canvas" width="1000" height="400"></canvas>
+    
+    
+    <div class="toolbox">
+        <button id="decrease"> - </button>
+        <button id="increase"> + </button><br>
+        <span id="size">10</span><br>
+        
+        <input type="color" id="color"><br>
+        <button id="clear"> X </button>
+    </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const increaseBtn = document.getElementById('increase');
+        const decreaseBtn = document.getElementById('decrease');
+        const sizeEl = document.getElementById('size');
+        const colorEl = document.getElementById('color');
+        const clearEl = document.getElementById('clear');
+
+        const ctx = canvas.getContext('2d');
+
+        let size = 10;
+        let isPressed = false;
+        colorEl.value = 'black';
+        let color = colorEl.value;
+        let x;
+        let y;
+
+        canvas.addEventListener('mousedown', (e) =>{
+            isPressed = true;
+            x = e.offsetX
+            y = e.offsetY
+        })
+
+        document.addEventListener('mouseup', (e)=> {
+            isPressed = false;
+
+            x = undefined
+            y = undefined
+        })
+
+        canvas.addEventListener('mousemove', (e)=>{
+            if(isPressed){
+                const x2 = e.offsetX
+                const y2 = e.offsetY
+
+                drawCircle(x2, y2)
+                drawLine(x, y, x2, y2)
+
+                x = x2
+                y = y2
+            }
+        })
+
+        function drawCircle(x, y){
+            ctx.beginPath();
+            ctx.arc(x, y, size, 0, Math.PI * 2)
+            ctx.fillStyle = color
+            ctx.fill()
+        }
+
+        function drawLine(x1, y1, x2, y2){
+            ctx.beginPath()
+            ctx.moveTo(x1, y1)
+            ctx.lineTo(x2, y2)
+            ctx.strokeStyle = color
+            ctx.lineWidth = size * 2
+            ctx.stroke()
+        }
+        function updateSizeOnScreen(){
+            sizeEl.innerText = size
+        }
+        increaseBtn.addEventListener('click', ()=>{
+            size += 5
+            if(size > 5){
+                size = 15
+            }
+            updateSizeOnScreen()
+        })
+        decreaseBtn.addEventListener('click', ()=>{
+            size -= 5
+            if(size < 5){
+                size = 5
+            }
+            updateSizeOnScreen()
+        })
+        colorEl.addEventListener('change', (e)=> color = e.target.value)
+        colorEl.addEventListener('click', () => ctx.clearReact(0,0,canvas.width,canvas.height))
+
+        console.log(true + true)
+    </script>
+</body>
+</html>

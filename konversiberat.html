@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="stylekonversiberat.css">
+</head>
+<body>
+    <div class="container">
+        <div class="index">
+            <div class="header">
+                <h1>Konversi Satuan Berat By Rayyan</h1>
+            </div>
+            <div class="isinya">
+                <div class="isi">
+                    <p>Masukan Berat Barang :</p>
+                    <input id="ang1" type="number">
+                    <p>Satuan awal :</p>
+                    <select name="" id="berat1">
+                        <option value="kg">Kilogram</option>
+                        <option value="hg">Hectogram</option>
+                        <option value="dk">Dekagram</option>
+                        <option value="g">Gram</option>
+                        <option value="dg">Decigram</option>
+                        <option value="cg">Centigram</option>
+                        <option value="mg">Miligram</option>
+                    </select>
+                    <P>Ke satuan :</P>
+                    <select name="" id="berat2">
+                        <option value="kg">Kilogram</option>
+                        <option value="hg">Hectogram</option>
+                        <option value="dk">Dekagram</option>
+                        <option value="g">Gram</option>
+                        <option value="dg">Decigram</option>
+                        <option value="cg">Centigram</option>
+                        <option value="mg">Miligram</option>
+                    </select>
+                    <div class="button">
+                        <button onclick="btn()">Hitung</button>
+                    </div>
+                    
+                </div>
+            
+                <div class="hasil">
+                    <P>Hasil Konversi:</P> <br> <h1 id="hasil"></h1>
+                </div>
+            </div>
+
+            <script>
+                function btn(){
+                    let b1 =parseFloat (document.getElementById("ang1").value);
+                    let ope1 = document.getElementById("berat1").value;
+                    let ope2 = document.getElementById("berat2").value;
+
+                    if(ope1 === "kg"){
+                        if(ope2 === "kg"){
+                            let jumlah = b1 + " " + "Kg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "hg"){
+                            let jumlah =b1 * 10 + " " + "Hg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "dk"){
+                            let jumlah =b1 * 100 + " " + "Dk";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "g"){
+                            let jumlah =b1 * 1000 + " " + "G";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "dg"){
+                            let jumlah =b1 * 10000 + " " + "Dg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "cg"){
+                            let jumlah =b1 * 100000 + " " + "Cg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =b1 * 1000000 + " " + "Mg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "hg"){
+                        if(ope2 === "kg"){
+                            let jumlah = b1 / 10 + " " + "Kg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "hg"){
+                            let jumlah =b1 + " " + "Hg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "dk"){
+                            let jumlah =b1 * 10 + " " + "Dk";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "g"){
+                            let jumlah =b1 * 100 + " " + "G";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "dg"){
+                            let jumlah =b1 * 1000 + " " + "Dg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "cg"){
+                            let jumlah =b1 * 10000 + " " + "Cg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =b1 * 100000 + " " + "Mg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "dk"){
+                        if(ope2 === "kg"){
+                            let jumlah = b1 / 100 + " " + "Kg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "hg"){
+                            let jumlah =b1 / 10 + " " + "Hg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "dk"){
+                            let jumlah =b1 + " " + "Dk";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "g"){
+                            let jumlah =b1 * 10 + " " + "G";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "dg"){
+                            let jumlah =b1 * 100 + " " + "Dg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "cg"){
+                            let jumlah =b1 * 1000 + " " + "Cg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =b1 * 10000 + " " + "Mg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "g"){
+                        if(ope2 === "kg"){
+                            let jumlah = b1 / 1000 + " " + "Kg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "hg"){
+                            let jumlah =b1 / 100 + " " + "Hg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "dk"){
+                            let jumlah =b1 / 10 + " " + "Dk";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "g"){
+                            let jumlah =b1 + " " + "G";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "dg"){
+                            let jumlah =b1 * 10 + " " + "Dg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "cg"){
+                            let jumlah =b1 * 100 + " " + "Cg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =b1 * 1000 + " " + "Mg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "dg"){
+                        if(ope2 === "kg"){
+                            let jumlah = b1 / 10000 + " " + "Kg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "hg"){
+                            let jumlah =b1 / 1000 + " " + "Hg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "dk"){
+                            let jumlah =b1 / 100 + " " + "Dk";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "g"){
+                            let jumlah =b1 / 10 + " " + "G";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "dg"){
+                            let jumlah =b1 + " " + "Dg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "cg"){
+                            let jumlah =b1 * 10 + " " + "Cg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =b1 * 100 + " " + "Mg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "cg"){
+                        if(ope2 === "kg"){
+                            let jumlah = b1 / 100000 + " " + "Kg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "hg"){
+                            let jumlah =b1 / 10000 + " " + "Hg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "dk"){
+                            let jumlah =b1 / 1000+ " " + "Dk";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "g"){
+                            let jumlah =b1 / 100 + " " + "G";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "dg"){
+                            let jumlah =b1 / 10 + " " + "Dg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "cg"){
+                            let jumlah =b1 + " " + "Cg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =b1 * 10 + " " + "Mg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "mg"){
+                        if(ope2 === "kg"){
+                            let jumlah = b1 / 1000000 + " " + "Kg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "hg"){
+                            let jumlah =b1 / 100000 + " " + "Hg";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "dk"){
+                            let jumlah =b1 / 10000 + " " + "Dk";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "g"){
+                            let jumlah =b1 / 1000 + " " + "G";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "dg"){
+                            let jumlah =b1 / 100 + " " + "Dg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else if(ope2 === "cg"){
+                            let jumlah =b1 / 10 + " " + "Cg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =b1 + " " + "Mg";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+                }   
+            </script>
+        </div>
+    </div>
+</body>
+</html>

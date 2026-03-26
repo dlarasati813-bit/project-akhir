@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styletiketrs.css">
+</head>
+<body>
+    
+        <h1>Rumah sakit indonesia raya</h1>
+        <div class="container">
+            <div class="isi">
+                <h3>Counter 1</h3>
+                <p id="number">D0</p>
+                <button id="minus" onclick="kurang()"> - </button>
+                <button id="reset" onclick="reset()">Reset</button>
+                <button id="plus" onclick="tambah()"> + </button>
+            </div>
+
+            <div class="isi">
+                <h3>Counter 2</h3>
+                <p id="number2">A0</p>
+                <button id="minus2" onclick="kurang2()"> - </button>
+                <button id="reset2" onclick="reset2()">Reset</button>
+                <button id="plus2" onclick="tambah2()"> + </button>
+            </div>
+        </div>
+
+    <script>
+        let number = 0;
+
+        function ubahTampilan(){
+            document.getElementById('number').textContent = `D${number}`;
+            document.getElementById('plus').disabled = number === 10;
+            document.getElementById('minus').disabled = number === 0;
+        }
+
+        function tambah(){
+            if(number < 10){
+                number++;
+                ubahTampilan()
+            }
+        }
+
+        function kurang(){
+            if(number > 0){
+                number--;
+                ubahTampilan()
+            }
+        }
+
+        function reset(){
+            number = 0;
+            ubahTampilan()
+        }
+
+        let number2 = 0;
+
+        function ubahTampilan2(){
+            document.getElementById('number2').textContent = `A${number2}`;
+            document.getElementById('plus2').disabled = number2 === 10;
+            document.getElementById('minus2').disabled = number2 === 0;
+        }
+
+        function tambah2(){
+            if(number2 < 10){
+                number2++;
+                ubahTampilan2()
+            }
+        }
+
+        function kurang2(){
+            if(number2 > 0){
+                number2--;
+                ubahTampilan2()
+            }
+        }
+
+        function reset2(){
+            number2 = 0;
+            ubahTampilan2()
+        }
+    </script>
+</body>
+</html>

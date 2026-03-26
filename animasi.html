@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styleanimasi.css">
+</head>
+<body>
+    <h1>Scroll untuk melihat animasi</h1>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+    <div class="box"><img src="SM.png" alt=""></div>
+
+    <script>
+        const boxes = document.querySelectorAll('.box');
+
+        window.addEventListener('scroll',checkBoxes)
+
+        checkBoxes()
+
+        function checkBoxes(){
+            const triggerButton = window.innerHeight / 5 * 4
+
+            boxes.forEach(box => {
+                const boxTop = box.getBoundingClientRect().top
+
+                if(boxTop < triggerButton){
+                    box.classList.add('show')
+                }else{
+                    box.classList.remove('show')
+                }
+            })
+        }
+    </script>
+</body>
+</html>

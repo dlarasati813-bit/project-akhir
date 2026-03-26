@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .harga-container{
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+        .harga-item{
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: rgb(215, 215, 215);
+            width: 150px;
+            height: 60px;
+            margin-left: 20px;
+            margin-top: 20px;
+            font-size: 14pt;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .header{
+            background-color: maroon;
+            width: 100%;
+            height: 15vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        h1{
+            color: white;
+            margin-left: 350px;
+        }
+        .container{
+            display: flex;
+        }
+        .kanan{
+            width: 90%;
+        }
+        .kiri{
+            width: 10%;
+            background-color: maroon;
+            height: 85vh;
+        }
+        label{
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+        input{
+            height: 5vh;
+            border-radius: 8px;
+            border: 0;
+            background-color: rgb(215, 215, 215);
+            color: black;
+            margin-left: 30px;
+        }
+        .bulet{
+            width: 5.5vw;
+            height: 12vh;
+            border-radius: 100px;
+            background-color: aliceblue;
+            margin-left: 28px;
+            margin-top: 350px;
+        }
+        .header h5{
+            color: aliceblue;
+        }
+        .sign{
+            margin-left: 350px;
+        }
+        .kiri h5{
+            color: aliceblue;
+            margin-left: 35px;
+        }
+        #operatorInfo{
+            margin-left: 30px;
+        }
+        button{
+            background-color: maroon;
+            color: white;
+            margin-left: 10px;
+            height: 5vh;
+            width: 80px;
+            font-size: 10pt;
+            border: 0;
+            border-radius: 5px;
+        }
+        @media(max-width: 677px){
+            .header{
+                width: 100%;
+                font-size: 5px;
+            }
+            h1{
+                width: 100%;
+                
+            }
+            .sign{
+                width: 10vw;
+            }
+            .kiri{
+                width: 20vw;
+                height: 134vh;
+            }
+            .kanan{
+                width: 50vh;
+            }
+            .container{
+                width: 100%;
+                
+            }
+            .bulet{
+                margin-top: 800px;
+                margin-left: 20px;
+                width: 40px;
+                height: 40px;
+            }
+            .kiri h5{
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Top Up Pulsa by Rayyan</h1>
+        <div class="sign">
+            <h5>Sign Out</h5>
+        </div>
+        
+    </div>
+    <div class="container">
+        <div class="kiri">
+            <div class="bulet">
+
+            </div>
+            <h5>Welcome</h5>
+        </div>
+        <div class="kanan">
+            <div class="kosong">
+                <h1></h1>
+            </div>
+            <label for="">Masukan Nomor Hp Tujuan : </label><br>
+            <input type="number" id="phone" style="width: 40%;" placeholder="Masukan No Hp : Misal 08123456789">
+            <button>Bayar</button>
+            <div id="operatorInfo"></div>
+            <div id="hargaList"></div>
+        </div>
+    </div>
+
+    
+
+    <script>
+        const operatorData = [
+            {
+                name: 'Telkomsel',
+                preFixes: ['0852','0813','0821','0812','0823','0822'],
+                harga: [5000,10000,15000,25000,50000,100000]
+            },
+            {
+                name: 'Indosat',
+                preFixes: ['0855','0856','0816','0815'],
+                harga: [5000,10000,15000,25000,50000,100000]
+            },
+            {
+                name: 'Tri',
+                preFixes: ['0897','0898','0896','0895'],
+                harga: [5000,10000,15000,25000,50000,100000]
+            },
+            {
+                name: 'Exis',
+                preFixes: ['0838','0831'],
+                harga: [5000,10000,15000,25000,50000,100000]
+            },
+            {
+                name: 'Smartfren',
+                preFixes: ['0882','0881','0888','0889'],
+                harga: [5000,10000,15000,25000,50000,100000]
+            },
+            {
+                name: 'XL',
+                preFixes: ['0887','0878','0877','0819','0817'],
+                harga: [5000,10000,15000,25000,50000,100000]
+            },
+        ];
+
+        const phoneInput = document.getElementById('phone');
+        const operatorInfo = document.getElementById('operatorInfo');
+        const hargaList = document.getElementById('hargaList')
+
+        phoneInput.addEventListener('input', function(){
+            const nomor = phoneInput.value.trim();
+            const prefix = nomor.slice(0,4);
+
+            let operator = null;
+
+            for (let i = 0; i < operatorData.length; i++){
+                if(operatorData[i].preFixes.includes(prefix)){
+                    operator = operatorData[i];
+                    break;
+                }
+            }
+
+            if(operator){
+                operatorInfo.innerText = "Operator Terdeteksi : " + operator.name;
+                hargaList.innerHTML = "<div class='harga-container'>"
+                    + operator.harga.map(h => `<div class='harga-item'>Rp ${h.toLocaleString('id-ID')}</div>`).join('')+"</div>";
+            }else{
+                operatorInfo.innerText = "Operator Tidak dikenali";
+                hargaList.innerHTML = "";
+            }
+        })
+    </script>
+</body>
+</html>

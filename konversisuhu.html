@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="stylesuhu.css">
+</head>
+<body>
+    <!-- <h1>Function Operator</h1>
+    <p>Masukan angka 1</p>
+    <input id="ang1" type="number">
+    <p>Masukan angka 2</p>
+    <input id="ang2" type="number">
+    <p>Pilih operator :</p>
+    <select name="" id="operator">
+        <option value="tambah">Tambah</option>
+        <option value="kurang">Kurang</option>
+        <option value="bagi">Bagi</option>
+        <option value="kali">Kali</option>
+    </select>
+    <p>hasil : <span id="hasil"></span></p>
+    <button onclick="btn()">Hitung</button>
+
+    <script>
+        function btn(){
+            let angka1 =parseFloat(document.getElementById("ang1").value);
+            let angka2 =parseFloat(document.getElementById("ang2").value);
+            let operator = document.getElementById("operator").value;
+
+            if(operator === "tambah"){
+                let jumlah = angka1 + angka2;
+                document.getElementById("hasil").innerHTML = jumlah;
+            }else if(operator === "kali"){
+                let jumlah = angka1 * angka2;
+                document.getElementById("hasil").innerHTML = jumlah;
+            }else if (operator === "bagi"){
+                let jumlah = angka1 / angka2;
+                document.getElementById("hasil").innerHTML = jumlah;
+            }else{
+                let jumlah = angka1 - angka2;
+                document.getElementById("hasil").innerHTML = jumlah;
+            }
+        }
+    </script> -->
+    
+    <!-- soal 1 -->
+    <div class="container">
+        <div class="index">
+            <h1>Konversi Suhu</h1>
+            <P>Masukan nilai suhu 1</P>
+            <input id="ang1" type="number">
+            <p>Pilih awal :</p>
+            <select name="" id="suhu1">
+                <option value="celcius">Celcius</option>
+                <option value="reamur">Reamur</option>
+                <option value="fahrenheit">Fahrenheit</option>
+                <option value="kelvin">Kelvin</option>
+            </select>
+            <p>Konversi ke :</p>
+            <select name="" id="suhu2">
+                <option value="celcius">Celcius</option>
+                <option value="reamur">Reamur</option>
+                <option value="fahrenheit">Fahrenheit</option>
+                <option value="kelvin">Kelvin</option>
+            </select>
+            <P>Hasil : <span id="hasil"></span></P>
+            <button onclick="btn()">Hitung</button>
+    
+            <script>
+                function btn(){
+                    let s1 =parseFloat (document.getElementById("ang1").value);
+                    let ope1 = document.getElementById("suhu1").value;
+                    let ope2 = document.getElementById("suhu2").value;
+
+                    if(ope1 === "celcius"){
+                        if(ope2 === "kelvin"){
+                            let jumlah = s1 +273 + " " + "Kelvin";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "fahrenheit"){
+                            let jumlah =(9/5) * s1 + 32 + " " + "Fahrenheit";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "reamur"){
+                            let jumlah =(4/5) * s1 + " " + "Reamur";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =s1 + " " + "celcius";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "reamur"){
+                        if(ope2 === "kelvin"){
+                            let jumlah =(5/4) * s1 +273 + " " + "Kelvin";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "fahrenheit"){
+                            let jumlah =(9/4) * s1 + 32 + " " + "Fahrenheit";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "reamur"){
+                            let jumlah =s1 + " " + "Reamur";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =(5/4) * s1 + " " + "celcius";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "fahrenheit"){
+                        if(ope2 === "kelvin"){
+                            let jumlah =s1 + " " + "Kelvin";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "fahrenheit"){
+                            let jumlah =s1 + " " + "Fahrenheit";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "reamur"){
+                            let jumlah =(4/9) * (s1 - 32) + " " + "Reamur";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =(5/9) * (s1 - 32) + " " + "celcius";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }
+                    }
+
+                    if(ope1 === "kelvin"){
+                        if(ope2 === "kelvin"){
+                            let jumlah =s1 + " " + "Kelvin";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "fahrenheit"){
+                            let jumlah =s1 + " " + "Fahrenheit";
+                            document.getElementById("hasil").innerHTML = jumlah;
+                        }else if(ope2 === "reamur"){
+                            let jumlah = (4/5) * (s1 - 273) + " " + "Reamur";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                        }else{
+                            let jumlah =s1 - 273 + " " + "celcius";
+                            document.getElementById("hasil").innerHTML = jumlah;  
+                            }
+                        }    
+                    }
+        
+            </script>
+        </div>   
+    </div>
+    
+</body>
+</html>

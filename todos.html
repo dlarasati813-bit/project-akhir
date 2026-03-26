@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container{
+            background-image: linear-gradient(30deg, gray, black);
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .isi {
+            background-image: linear-gradient(70deg, rgb(255, 255, 255), rgb(108, 106, 106));
+            width: 50%;
+            height: 70vh;
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            box-shadow: 2px 2px 5px 2px rgba(0, 0, 0, 0.265);
+        }
+        .header{
+            color: aliceblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            
+        }
+        ul{
+            overflow-y: auto;
+            text-decoration: none;
+            height: 30vh;
+        }
+        input{
+            width: 30vw;
+            height: 30px;
+            border: 0;
+            border-radius: 6px;
+            background-color: rgb(0, 0, 0);
+            color: aliceblue;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <div class="isi">
+        
+    <div class="header">
+    <h1>Todos</h1>
+    </div>
+    <div class="isi1"></div>
+    <form id="form">
+        <input type="text" class="input" id="input" placeholder="Enter your todo" autocomplete="off">
+
+        <ul class="todos" id="todos"></ul>
+    </form>
+    
+    <small>Left click to toggle completed. <br> Right click to delete todo</small>
+    </div>
+    </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('form')
+        const input = document.getElementById('input')
+        const todosUL = document.getElementById('todos')
+
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        if(todos.lenght > 0){
+            todos.forEach(todo => addTodo(todo))
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+                                        
+            addTodo()
+        })                              
+            
+        function addTodo(todo) {        
+            let todoText = input.value; 
+                                        
+            if(todo) {
+                todoText = todo.text    
+            }
+                                        
+            if(todoText) {              
+                const todoEl = document.createElement('li')
+                if(todo && todo.completed) {
+                    todoEl.classList.add('completed')
+                }
+
+                todoEl.innerText = todoText
+
+                todoEl.addEventListener('click', ( ) =>{
+                    todoEl.classList.toggle('completed')
+                    updateLS()
+                })
+
+                todoEl.addEventListener('contextmenu', (e) =>{
+                    e.preventDefault()
+
+                    todoEl.remove()
+                    updateLS()
+                })
+
+                todosUL.appendChild(todoEl)
+
+                input.value = ''
+
+                updateLS()
+            }
+        }
+
+        function updateLS() {
+            const todoEl = document.querySelectorAll('li')
+
+            const todos = []
+
+            todoEl.forEach(todoEl =>{
+                todos.push({
+                    text: todoEl.innerText,
+                    completed: todoEl.classList.contains('completed')
+                })
+            })
+
+            localStorage.setItem('todos',JSON.stringify(todos))
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        @media(width: 677){
+            
+        }
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .judul{
+            height: 10vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: aliceblue;
+            /* background-color: black ; */
+            background-image: linear-gradient(65deg, rgb(101, 101, 229), lightblue);
+        }
+        .bungkus{
+            /* background-color: black; */
+            background-image: linear-gradient(65deg, rgb(101, 101, 229), lightblue);
+            height: 90vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        input{
+            width: 98%;
+            height: 5vh;
+            margin: 3px;
+            border-radius: 3px;
+            border: 1px solid;
+        }
+        .luarinput{
+            padding-top: 7px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+        }
+        .iput{
+            
+            width: 98%;
+            
+        }
+        button{
+            margin: 3px;
+            width: 98.5%;
+            height: 4vh;
+            background-image: linear-gradient(30deg, rgb(24, 78, 171), rgb(0, 204, 255));
+            border: 0;
+            border-radius: 5px;
+            color: aliceblue;
+        }
+        .isi{
+            
+            width: 50%;
+            height: 50vh;
+            border-radius: 10px;
+            /* background-image: linear-gradient(65deg, rgb(101, 101, 229), lightblue); */
+            background-color: aliceblue;
+            border: 1px solid ;
+            box-shadow: 2px 2px 5px 5px rgba(0, 0, 0, 0.18);
+        }
+        .table{
+            
+            height: 100px;
+            
+            overflow-y: scroll;
+        }
+        table{
+            width: 90%;
+           
+        }
+        tr{
+            border: 2px solid blue;
+            width: 90%;
+            padding: 10px;
+        }
+        td{
+           padding-left: 40px;
+        }
+        .rata-rata{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 40px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="judul">
+    <h2>Aplikasi Add Nilai Siswa</h2>
+    </div>
+    <div class="bungkus">
+        
+        <div class="isi">
+            <div class="luarinput">
+            <div class="iput">
+        <input type="text" id="nama" placeholder="   input nama siswa" ><br>
+        <input type="number" id="nilai" placeholder="   input nilai siswa" ><br>
+        <input type="number" id="kehadiran" placeholder="   input kehadiran siswa"><br>
+
+        <button onclick="tambahSiswa()">Input Siswa</button>
+        </div>
+        </div>
+
+        <div class="luartable">
+        <div class="table">
+        <table>
+            <tr>
+                <th>Nama</th>
+                <th>Nilai</th>
+                <th>Kehadiran</th>
+                <th>Grade</th>
+                <th>Status</th>
+            </tr>
+            <tbody id="tabelSiswa"></tbody>
+        </table>
+        </div>
+        </div>
+
+        <div class="rata-rata" id="ratarata"></div>
+        </div>
+    </div>
+
+    <script>
+        const daftarSiswa = [];
+
+        function tambahSiswa(){
+            const nama = document.getElementById('nama').value;
+            const nilai = parseFloat(document.getElementById('nilai').value);
+            const kehadiran = parseFloat(document.getElementById('kehadiran').value);
+            //validasi form input
+            if(nama === "" || isNaN(nilai) || isNaN(kehadiran)){
+                alert('semua form harus terisi');
+                return;
+            }
+
+            //VALIDASI FORM JIKA MENGINPUTKAN KURANG SARI 0
+            if(nilai < 0 || nilai > 100 || kehadiran < 0 || kehadiran > 100){
+                alert('Nilai dan Kehadiran Harus 10 s/d 100');
+                return;
+            }
+
+            let grade = "";
+            if(nilai >= 85){
+                grade = "A";
+            }else if (nilai >= 75){
+                grade = "B";
+            }else if(nilai >= 60){
+                grade = "C";
+            }else{
+                grade = "D"
+            }
+
+            let status = "";
+            if(nilai >= 75 && kehadiran >= 80){
+                status = "Lulus"
+            }else{
+                status = "Tidak Lulus";
+            }
+
+            const siswa = {
+                nama,
+                nilai,
+                kehadiran,
+                grade,
+                status
+            };
+
+            daftarSiswa.push(siswa);
+            tampilkanSiswa();
+            hitungRataRata();
+
+            //reset form
+            document.getElementById('nama').value = "";
+            document.getElementById('nilai').value = "";
+            document.getElementById('kehadiran').value = "";
+        }
+
+        function tampilkanSiswa(){
+            const tabel = document.getElementById('tabelSiswa');
+            tabel.innerHTML = "";
+
+            daftarSiswa.forEach(siswa => {
+                const row = `
+                    <tr>
+                        <td>${siswa.nama}</td>
+                        <td>${siswa.nilai}</td>
+                        <td>${siswa.kehadiran}</td>
+                        <td>${siswa.grade}</td>
+                        <td>${siswa.status}</td>
+                    </tr>
+                `;
+                tabel.innerHTML += row;
+            });
+        }
+
+        function hitungRataRata(){
+            let total = 0;
+
+            daftarSiswa.forEach(siswa => {
+                total += siswa.nilai;
+            });
+
+            const ratarata = total / daftarSiswa.length;
+            document.getElementById('ratarata').innerText = `
+                Rata-rata Nilai Kelas : ${ratarata.toFixed(2)} 
+            `;
+        }
+    </script>
+</body>
+</html>

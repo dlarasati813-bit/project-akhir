@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify by Muhammad Rayyan Al Gibran</title>
+    <link rel="stylesheet" href="stylespotify.css">
+</head>
+<body>
+    <div class="container">
+    <div class="home">
+        <div class="kiriatas">
+            <h4>🏠Home</h4>
+            <h4>📁Browser</h4>
+            <h4>📻Radio</h4>
+        </div>
+        <div class="horizontal">
+
+        </div>
+        <div class="playlist">
+            <h3>Playlist</h3>
+        </div>
+        <li>Blue-Yung Kai</li>
+        <li>Dua Sedjoli-Dewa 19</li>
+        <li>Keabadian-Reza Artamevia</li>
+
+        <div class="newplaylist">
+            <h5>New Playlist+</h5>
+        </div>
+        <div class="kotak">
+
+        </div>
+        <div class="welcome">
+            <h5>Welcome Rayyan</h5>
+        </div>
+        <div class="lingkaran">
+
+        </div>
+
+        <div class="horizontal2">
+
+        </div>
+
+        
+    </div>
+    <div class="playlist2">
+        <div class="header">
+        <input type="text" placeholder="Cari Musik">
+        <div class="lingkaran2">
+
+        </div>
+         <h3>Spotify by Rayyan</h3>
+         </div>
+         <div class="header2">
+            <div class="kotak2">
+
+            </div>
+            <div class="isi">
+
+            
+            <h5>Playlist</h5>
+            <h3>Dua Sedjoli-Dewa 19</h3>
+            <h5>Create by Dewa 19 - Album Bintang Lima</h5>
+            <button>Download</button><br>
+            </div>
+         </div>
+         <div class="container2">
+        <table>
+            <tr>
+                <th>No</th>
+                <th>Title</th>
+                <th>Artis</th>
+                <th>Album</th>
+                <th>Time</th>
+            </tr>
+            <tr onclick="pilihlagu(0)">
+                <td>1</td>
+                <td>Blue</td>
+                <td>Yung Kai</td>
+                <td>Blue</td>
+                <td>3:41</td>
+            </tr>
+            <tr onclick="pilihlagu(1)">
+                <td>2</td>
+                <td>Dua Sedjoli</td>
+                <td>Dewa 19</td>
+                <td>Bintang Lima</td>
+                <td>5:25</td>
+            </tr>
+            <tr onclick="pilihlagu(2)">
+                <td>3</td>
+                <td>Keabadian</td>
+                <td>Reza Artamevia</td>
+                <td>Keabadian</td>
+                <td>4:04</td>
+            </tr>
+            <tr onclick="pilihlagu(3)">
+                <td>4</td>
+                <td>Kasih Putih</td>
+                <td>Gleen Fredly, Yovie Widianto</td>
+                <td>Kembali</td>
+                <td>3:57</td>
+            </tr>
+            <tr onclick="pilihlagu(4)">
+                <td>5</td>
+                <td>Anugrah Terindah Yang Pernah Kumiliki</td>
+                <td>Sheila On 7</td>
+                <td>Sheila On 7</td>
+                <td>4:29</td>
+            </tr>
+            <tr onclick="pilihlagu(5)">
+                <td>6</td>
+                <td>Pemuja Rahasia</td>
+                <td>Sheila On 7</td>
+                <td>Pejantan Tangguh</td>
+                <td>3:55</td>
+            </tr>
+            <tr onclick="pilihlagu(6)">
+                <td>7</td>
+                <td>Hebat</td>
+                <td>Tangga</td>
+                <td>Tangga</td>
+                <td>3:54</td>
+            </tr>
+            <tr onclick="pilihlagu(7)">
+                <td>8</td>
+                <td>Inikah Cinta</td>
+                <td>M.E Voices</td>
+                <td>Terbuka</td>
+                <td>4:14</td>
+            </tr>
+            <tr onclick="pilihlagu(8)">
+                <td>9</td>
+                <td>Cantik</td>
+                <td>Kahitna</td>
+                <td>Kahitna</td>
+                <td>4:01</td>
+            </tr>
+            <tr onclick="pilihlagu(9)">
+                <td>10</td>
+                <td>Kala Cinta Menggoda</td>
+                <td>Chrisye</td>
+                <td>Kala Cinta Menggoda</td>
+                <td>5:25</td>
+            </tr>
+        </table>
+         </div>
+         <div class="control">
+        <audio src="" id="audioPlayer" controls></audio>
+        <button onclick="prevSong()">Prev</button>
+        <button onclick="pauseSong()">Play/Pause</button>
+        <button onclick="stopSong()">Stop</button>
+        <button onclick="nextSong()">Next</button>
+        <button onclick="ulangi()">Repeat : Off</button>
+        </div>
+    </div>
+    <div class="lirik1">
+
+    
+    <div class="lirik" id="lirik">
+        Lirik lagu ada disini!
+    </div>
+    </div>
+    </div>
+    <script>
+        const audioPlayer = document.getElementById("audioPlayer");
+        const lirik = document.getElementById("lirik");
+        const btnUlangi = document.querySelector("button[onclick='ulangi()']");
+        let isRepeat = false;
+
+        const lagu = [
+            {
+                src: 'yung kai - blue (official music video).mp3',lirik:'', 
+            },
+            {
+                src: 'Dua Sedjoli (Remastered 2023).mp3',lirik:'',
+            },
+            {
+                src: 'Reza Artamevia - Keabadian ｜ Official Music Video.mp3',lirik:'',
+            },
+            {
+                src: 'Kasih Putih.mp3',lirik:'',
+            },
+            {
+                src: 'Sheila On 7 - Anugerah Terindah Yang Pernah Kumiliki (Official Audio).mp3',lirik:'',
+            },
+            {
+                src: 'Sheila On 7 - Pemuja Rahasia (Lyric Video).mp3',lirik:'',
+            },
+            {
+                src: 'Tangga - Hebat.mp3',lirik:'',
+            },
+            {
+                src: 'Inikah Cinta.mp3',lirik:'',
+            },
+            {
+                src: 'Kahitna - Cantik (Official Lyric Video).mp3',lirik:'',
+            },
+            {
+                src: 'Chrisye - Kala Cinta Menggoda (Lirik Lagu).mp3',lirik:'',
+            }
+        ];
+
+        let laguindex = 0;
+
+        function loadSong(index){
+            laguindex = index;
+            audioPlayer.pause();
+            audioPlayer.src = lagu[index].src;
+            audioPlayer.load();
+            audioPlayer.play();
+            lirik.innerText = lagu[index].lirik;
+        }
+
+        function pauseSong(){
+            if(audioPlayer.paused){
+                audioPlayer.play()
+            }else{
+                audioPlayer.pause()
+            }
+        }
+
+        function stopSong(){
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+        }
+
+        function nextSong(){
+            laguindex = (laguindex + 2) % lagu.length;
+            loadSong(laguindex);
+        }
+
+        function prevSong(){
+            laguindex = (laguindex - 1 + lagu.length) % lagu.length;
+            loadSong(laguindex);
+        }
+
+        function pilihlagu(index){
+            loadSong(index);
+        }    
+
+        function ulangi(){
+            isRepeat = !isRepeat;
+            btnUlangi.innerText = isRepeat ? "Repeat: On" : "Repeat: Off"; 
+            loadSong(laguindex)
+        }
+
+        audioPlayer.addEventListener('ended',function(){
+            if(isRepeat){
+                audioPlayer.currentTime = 0;
+                audioPlayer.play();
+            }else{
+                nextSong();
+            }
+        })
+    </script>
+</body>
+</html>
